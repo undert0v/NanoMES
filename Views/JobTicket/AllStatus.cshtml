@@ -1,0 +1,57 @@
+@model IEnumerable<NanoMES.Models.JobTicketViewModel>
+
+@{
+    ViewData["Title"] = "All Job Tickets Status";
+}
+
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>🔍 All Job Tickets (Right Join)</h2>
+        <a asp-action="Index" class="btn btn-secondary shadow-sm">⬅️ Back to Pending</a>
+    </div>
+    <p class="text-muted mt-2">
+        <em>Demonstrating <strong>RIGHT OUTER JOIN</strong>: Returns all Job Tickets (Right Table), matched with Execution Records (Left Table) if they exist. Tickets that have never been executed will show NULL for execution details.</em>
+    </p>
+</div>
+
+<div class="card shadow-sm border-primary">
+    <div class="card-body p-0">
+        <table class="table table-hover table-bordered mb-0">
+            <thead class="table-primary">
+                <tr>
+                    <th>Execution ID (Left Side)</th>
+                    <th>Started At (Left Side)</th>
+                    <th class="bg-primary text-white border-start border-3 border-dark">Ticket ID (Right Side)</th>
+                    <th class="bg-primary text-white">Title</th>
+                    <th class="bg-primary text-white">Current Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="@(item.ExecutionID == null ? "table-warning" : "")">
+                        <td>
+                            @if (item.ExecutionID != null)
+                            {
+                                <strong>#@item.ExecutionID</strong>
+                            }
+                            else
+                            {
+                                <span class="text-danger fw-bold">NULL (Not Executed)</span>
+                            }
+                        </td>
+                        <td>@(item.StartedAt?.ToString("yyyy-MM-dd HH:mm:ss") ?? "NULL")</td>
+                        
+                        <td class="border-start border-3 border-dark fw-bold">#@item.JobTicketID</td>
+                        <td>@item.Title</td>
+                        <td>
+                            <span class="badge @(item.Status == "Complete" ? "bg-success" : item.Status == "Claimed" ? "bg-info text-dark" : "bg-warning text-dark")">
+                                @item.Status
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,80 @@
+@{
+    ViewData["Title"] = "Operator Terminal";
+    // Bu sayfanın controller'ında sadece "Operator" rolünün girebileceğini belirtmiştik.
+}
+
+<div class="mb-4">
+    <h2>💻 Operator Terminal</h2>
+    <p class="text-muted">
+        <em>This interface strictly tests the Phase 4 Transaction and Concurrency Controls (NFR-05, NFR-06, NFR-07).</em>
+    </p>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-primary h-100">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0">1. Claim Job (TX-1)</h5>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Tests <strong>SERIALIZABLE</strong> and <strong>HOLDLOCK</strong> to prevent double-booking.</p>
+                <form asp-action="ClaimJob" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Job Ticket ID</label>
+                        <input type="number" name="jobTicketId" class="form-control" placeholder="e.g. 1" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Machine ID</label>
+                        <input type="number" name="machineId" class="form-control" placeholder="e.g. 1" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">🔒 Claim Ticket</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-warning h-100">
+            <div class="card-header bg-warning text-dark">
+                <h5 class="mb-0">2. Start Job (TX-2)</h5>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Tests <strong>ROWLOCK</strong> and <strong>UPDLOCK</strong> for targeted row-level protection.</p>
+                <form asp-action="StartJob" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Execution ID</label>
+                        <input type="number" name="executionId" class="form-control" placeholder="e.g. 1" required />
+                    </div>
+                    <button type="submit" class="btn btn-warning w-100 mt-4">▶️ Start Machine</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card shadow-sm border-success h-100">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">3. Complete Job (TX-3)</h5>
+            </div>
+            <div class="card-body">
+                <p class="small text-muted">Tests <strong>Optimistic Concurrency</strong> (Expected StartedAt vs Actual StartedAt).</p>
+                <form asp-action="CompleteJob" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Execution ID</label>
+                        <input type="number" name="executionId" class="form-control" placeholder="e.g. 1" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Expected 'Started At' Time</label>
+                        <input type="datetime-local" step="1" name="expectedStartedAt" class="form-control" required />
+                        <small class="text-danger"><em>*Must exactly match DB timestamp to succeed!</em></small>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Notes</label>
+                        <textarea name="notes" class="form-control" rows="2" placeholder="Run completed perfectly..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success w-100">⏹️ Complete & Release</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

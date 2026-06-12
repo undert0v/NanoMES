@@ -1,0 +1,52 @@
+@model IEnumerable<NanoMES.Models.PersonnelViewModel>
+
+@{
+    ViewData["Title"] = "Personnel Directory";
+    // Session'dan kullanıcının rolünü okuyoruz
+    var userRole = Context.Session.GetString("UserRole");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>👥 Personnel Directory</h2>
+    
+    @if (userRole == "Manager")
+    {
+        <a asp-action="CreateOperator" class="btn btn-primary shadow-sm">
+            ➕ Add New Operator
+        </a>
+    }
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Badge Number</th>
+                    <th>Department</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>@item.PersonnelID</strong></td>
+                        <td>@item.FirstName @item.LastName</td>
+                        <td>@item.Email</td>
+                        <td>
+                            <span class="badge @(item.Role == "Manager" ? "bg-danger" : "bg-info text-dark")">
+                                @item.Role
+                            </span>
+                        </td>
+                        <td>@(item.BadgeNumber ?? "-")</td>
+                        <td>@(item.DepartmentName ?? "-")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

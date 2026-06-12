@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Create New Job Ticket";
+    var machineTypes = ViewBag.MachineTypes as List<(int Id, string Name)> ?? new();
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+
+        <div class="d-flex align-items-center mb-4">
+            <a asp-action="Index" class="btn btn-outline-secondary btn-sm me-3">← Back</a>
+            <h2 class="mb-0">📋 Create New Job Ticket</h2>
+        </div>
+
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white">
+                <h5 class="mb-0">New Work Order Details</h5>
+            </div>
+            <div class="card-body p-4">
+                <form asp-action="Create" method="post">
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Job Title <span class="text-danger">*</span></label>
+                        <input type="text" name="title" class="form-control" placeholder="e.g. Shaft Turning Batch C" required maxlength="200" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Description</label>
+                        <textarea name="description" class="form-control" rows="3"
+                            placeholder="Describe the work to be done, quantities, tolerances..."></textarea>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-7 mb-3">
+                            <label class="form-label fw-bold">Required Machine Type <span class="text-danger">*</span></label>
+                            <select name="requiredMachineTypeId" class="form-select" required>
+                                <option value="">Select a machine type...</option>
+                                @foreach (var mt in machineTypes)
+                                {
+                                    <option value="@mt.Id">@mt.Name</option>
+                                }
+                            </select>
+                            <div class="form-text">Only operators licensed for this type can claim this job.</div>
+                        </div>
+
+                        <div class="col-md-5 mb-3">
+                            <label class="form-label fw-bold">Estimated Duration (mins) <span class="text-danger">*</span></label>
+                            <input type="number" name="estimatedDuration" class="form-control"
+                                placeholder="e.g. 120" min="1" max="9999" required />
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-3">
+                        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                        <button type="submit" class="btn btn-success px-4">
+                            💾 Create Job Ticket
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <div class="alert alert-info mt-3 py-2">
+            <small>
+                <strong>ℹ️ Note:</strong> Status will automatically be set to <strong>Pending</strong>.
+                Operators will see this ticket on their terminal once it's created.
+            </small>
+        </div>
+
+    </div>
+</div>

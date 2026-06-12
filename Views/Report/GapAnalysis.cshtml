@@ -1,0 +1,70 @@
+@model IEnumerable<NanoMES.Models.JobExecutionViewModel>
+
+@{
+    ViewData["Title"] = "Gap & Integrity Analysis";
+}
+
+<div class="mb-4">
+    <div class="d-flex justify-content-between align-items-center">
+        <h2>⚠️ Gap & Integrity Analysis (Full Join)</h2>
+        <a asp-action="Index" class="btn btn-secondary shadow-sm">⬅️ Back to Reports</a>
+    </div>
+    <p class="text-muted mt-2">
+        <em>Demonstrating <strong>FULL OUTER JOIN</strong>: Matches all Operators with all Executions. It reveals Operators who did zero work today (Right Side NULL), AND Execution records that somehow lost their Operator ID (Left Side NULL - Orphaned Records).</em>
+    </p>
+</div>
+
+<div class="card shadow-sm border-danger">
+    <div class="card-body p-0">
+        <table class="table table-hover table-bordered mb-0">
+            <thead class="table-danger">
+                <tr>
+                    <th>Personnel ID (Left)</th>
+                    <th>Badge Number (Left)</th>
+                    <th class="border-start border-3 border-dark">Execution ID (Right)</th>
+                    <th>Job Ticket ID (Right)</th>
+                    <th>Execution Status</th>
+                    <th>Data Integrity</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    // Satır renklerini duruma göre ayarlıyoruz
+                    var rowClass = item.DataIntegrityFlag == "ORPHANED EXECUTION" ? "table-danger fw-bold" :
+                                   item.ExecutionStatus == "NO JOBS THIS SHIFT" ? "table-warning" : "";
+
+                    <tr class="@rowClass">
+                        <td>@(item.PersonnelID?.ToString() ?? "NULL")</td>
+                        <td>
+                            @if (item.BadgeNumber == "YOK")
+                            {
+                                <span class="text-danger">NULL (Missing Op)</span>
+                            }
+                            else
+                            {
+                                <strong>@item.BadgeNumber</strong>
+                            }
+                        </td>
+                        
+                        <td class="border-start border-3 border-dark">
+                            @(item.ExecutionID != null ? "#" + item.ExecutionID : "NULL")
+                        </td>
+                        <td>@(item.JobTicketID != null ? "#" + item.JobTicketID : "-")</td>
+                        
+                        <td>
+                            <span class="badge @(item.ExecutionStatus == "COMPLETED" ? "bg-success" : item.ExecutionStatus == "NO JOBS THIS SHIFT" ? "bg-warning text-dark" : "bg-info text-dark")">
+                                @item.ExecutionStatus
+                            </span>
+                        </td>
+                        <td>
+                            <span class="badge @(item.DataIntegrityFlag == "VALID" ? "bg-success" : "bg-danger")">
+                                @item.DataIntegrityFlag
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

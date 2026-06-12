@@ -1,0 +1,54 @@
+@model IEnumerable<NanoMES.Models.MachineViewModel>
+
+@{
+    ViewData["Title"] = "Live Machine Dashboard";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>🏭 Live Machine Dashboard</h2>
+    <a asp-action="IdleAnalysis" class="btn btn-outline-info shadow-sm">
+        🔍 View Idle Analysis (Left Join)
+    </a>
+</div>
+
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    @foreach (var machine in Model)
+    {
+        var borderClass = machine.Status == "Running" ? "border-success" : 
+                          machine.Status == "Idle" ? "border-secondary" : "border-danger";
+
+        <div class="col">
+            <div class="card h-100 shadow-sm border-start border-5 @borderClass">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <h5 class="card-title fw-bold mb-0">@machine.MachineName</h5>
+                        <span class="badge @(machine.Status == "Running" ? "bg-success" : machine.Status == "Idle" ? "bg-secondary" : "bg-danger")">
+                            @machine.Status
+                        </span>
+                    </div>
+                    <h6 class="card-subtitle mb-3 text-muted">SN: @machine.SerialNumber</h6>
+                    
+                    <hr />
+                    
+                    @if (machine.Status == "Running")
+                    {
+                        <p class="card-text mb-1">
+                            <small class="text-muted">Current Operator:</small><br />
+                            <strong>👨‍🔧 @machine.OperatorName</strong>
+                        </p>
+                        <p class="card-text mb-0">
+                            <small class="text-muted">Started At:</small><br />
+                            <strong>⏱️ @machine.StartedAt?.ToString("HH:mm:ss")</strong>
+                        </p>
+                    }
+                    else
+                    {
+                        <p class="card-text text-center text-muted mt-4">
+                            <em>No active job. Machine is currently available.</em>
+                        </p>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>

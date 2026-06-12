@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center mt-5">
+    <h1 class="display-4 fw-bold">⚙️ Nano-MES</h1>
+    <p class="lead">Manufacturing Execution System</p>
+    
+    <div class="card shadow-sm mx-auto mt-4" style="max-width: 500px;">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Simulated Role Selection</h5>
+        </div>
+        <div class="card-body">
+            <p class="text-muted">Choose your role to test access controls:</p>
+            <div class="d-grid gap-3">
+                <a asp-action="SetRole" asp-route-role="Manager" class="btn btn-outline-danger btn-lg">👨‍💼 Login as Manager</a>
+                <a asp-action="SetRole" asp-route-role="Operator" class="btn btn-outline-info btn-lg text-dark">👨‍🔧 Login as Operator</a>
+            </div>
+            
+            <hr />
+            <p class="small text-muted mb-0 mt-3">
+                Current Role: <span class="badge bg-secondary">@(Context.Session.GetString("UserRole") ?? "None")</span>
+            </p>
+        </div>
+    </div>
+</div>

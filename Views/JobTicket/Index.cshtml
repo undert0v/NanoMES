@@ -1,0 +1,55 @@
+@model IEnumerable<NanoMES.Models.JobTicketViewModel>
+
+@{
+    ViewData["Title"] = "Job Dispatcher";
+    var userRole = Context.Session.GetString("UserRole");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>📋 Pending Job Tickets</h2>
+    <div>
+        <a asp-action="AllStatus" class="btn btn-outline-primary shadow-sm me-2">
+            🔍 View All (Right Join Analysis)
+        </a>
+        @if (userRole == "Manager")
+        {
+            <a asp-action="Create" class="btn btn-success shadow-sm">➕ Create New Job</a>
+        }
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-body p-0">
+        <table class="table table-hover table-striped mb-0">
+            <thead class="table-dark">
+                <tr>
+                    <th>Ticket ID</th>
+                    <th>Title</th>
+                    <th>Status</th>
+                    <th>Required Machine</th>
+                    <th>Est. Duration (Mins)</th>
+                    <th>Created At</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">No pending job tickets available.</td>
+                    </tr>
+                }
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td><strong>#@item.JobTicketID</strong></td>
+                        <td>@item.Title</td>
+                        <td><span class="badge bg-warning text-dark">@item.Status</span></td>
+                        <td>@item.RequiredMachineType</td>
+                        <td>@item.EstimatedDuration</td>
+                        <td>@item.CreatedAt.ToString("MMM dd, HH:mm")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

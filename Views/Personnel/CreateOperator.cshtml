@@ -1,0 +1,62 @@
+@{
+    ViewData["Title"] = "Add Operator";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm mt-4">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">➕ Register New Operator</h4>
+            </div>
+            <div class="card-body">
+                <form asp-action="CreateOperator" method="post">
+                    
+                    <h6 class="text-muted border-bottom pb-2 mb-3">Base Personnel Info (Tier 1)</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">First Name</label>
+                            <input type="text" name="firstName" class="form-control" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Last Name</label>
+                            <input type="text" name="lastName" class="form-control" required />
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Email</label>
+                            <input type="email" name="email" class="form-control" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Phone</label>
+                            <input type="text" name="phone" class="form-control" />
+                        </div>
+                    </div>
+
+                    <h6 class="text-muted border-bottom pb-2 mb-3 mt-3">Operator Sub-Type Info (Tier 1.5)</h6>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Badge Number</label>
+                            <input type="text" name="badgeNumber" class="form-control" placeholder="e.g., OP-2024-001" required />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Shift ID</label>
+                            <select name="shiftId" class="form-select" required>
+                                <option value="">Select a Shift...</option>
+                                <option value="1">1 - Morning Shift</option>
+                                <option value="2">2 - Evening Shift</option>
+                                <option value="3">3 - Night Shift</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end mt-4">
+                        <a asp-action="Index" class="btn btn-outline-secondary me-2">Cancel</a>
+                        <button type="submit" class="btn btn-success">💾 Save to Database</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
